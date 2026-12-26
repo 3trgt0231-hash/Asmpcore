@@ -1,0 +1,29 @@
+modules:
+  strength:
+    enabled: true
+    commands:
+      strength: true
+      withdraw: true
+    max-strength: 5
+    min-strength: -5
+    damage-percent-per-level: 5
+    withdraw-allowed: true
+  spawn:
+    enabled: true
+    commands:
+      spawn: true
+      setspawn: true
+    delay-seconds: 3
+  homes:
+    enabled: true
+    commands:
+      home: true
+      sethome: true
+    delay-seconds: 3
+  tpa:
+    enabled: true
+    commands:
+      tpa: true
+      tpaccept: true
+    delay-seconds: 3
+    expire-seconds: 60

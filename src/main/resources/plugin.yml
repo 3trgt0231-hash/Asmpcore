@@ -1,0 +1,27 @@
+name: AsmpCore
+version: 0.2.0
+main: me.vantamc.asmp.AsmpCore
+api-version: '26.3'
+description: VantaMc SMP core
+commands:
+  asmp:
+    usage: /asmp
+  strength:
+    usage: /strength
+  withdraw:
+    usage: /withdraw
+  spawn:
+    usage: /spawn
+  setspawn:
+    usage: /setspawn
+  home:
+    usage: /home
+  sethome:
+    usage: /sethome
+  tpa:
+    usage: /tpa <player>
+  tpaccept:
+    usage: /tpaccept
+permissions:
+  asmp.admin:
+    default: op
