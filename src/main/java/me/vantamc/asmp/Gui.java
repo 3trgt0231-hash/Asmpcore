@@ -73,6 +73,15 @@ public final class Gui implements Listener {
                 case "deathban" -> Material.WITHER_SKELETON_SKULL;
                 case "inv-rollback" -> Material.RECOVERY_COMPASS;
                 case "item-ban" -> Material.TRIPWIRE_HOOK;
+                case "teams" -> Material.WHITE_BANNER;
+                case "claims" -> Material.GOLDEN_SHOVEL;
+                case "daily" -> Material.SUNFLOWER;
+                case "shop" -> Material.EMERALD_BLOCK;
+                case "sell" -> Material.GOLD_INGOT;
+                case "rtp" -> Material.ENDER_EYE;
+                case "bounty" -> Material.TARGET;
+                case "auction" -> Material.ANVIL;
+                case "custom-maces" -> Material.MACE;
                 default -> Material.AMETHYST_SHARD;
             };
             Material chosen = Material.matchMaterial(

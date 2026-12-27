@@ -1,5 +1,5 @@
 name: AsmpCore
-version: 0.5.0
+version: 0.6.0
 main: me.vantamc.asmp.AsmpCore
 api-version: '26.3'
 description: VantaMc SMP core
@@ -58,6 +58,26 @@ commands:
     usage: /itemban [item]
   itemunban:
     usage: /itemunban [item]
+  team:
+    usage: /team <create|join|leave|list|who> [name]
+  claim:
+    usage: /claim
+  unclaim:
+    usage: /unclaim
+  daily:
+    usage: /daily
+  shop:
+    usage: /shop
+  sell:
+    usage: /sell
+  rtp:
+    usage: /rtp
+  bounty:
+    usage: /bounty <player> <amount>
+  auction:
+    usage: /auction <sell|buy|list|orders> ...
+  mace:
+    usage: /mace <inferno|frost|storm|venom> [player]
 permissions:
   asmp.admin:
     default: op

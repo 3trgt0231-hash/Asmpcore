@@ -1,5 +1,6 @@
 package me.vantamc.asmp;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -27,6 +28,15 @@ public final class AsmpCore extends JavaPlugin {
     private DeathBan deathBan;
     private InvRollback invRollback;
     private ItemBan itemBan;
+    private Teams teams;
+    private Claims claims;
+    private Daily daily;
+    private Shop shop;
+    private Sell sell;
+    private Rtp rtp;
+    private Bounty bounty;
+    private Auction auction;
+    private CustomMaces customMaces;
 
     @Override
     public void onEnable() {
@@ -48,9 +58,19 @@ public final class AsmpCore extends JavaPlugin {
         deathBan = new DeathBan(this);
         invRollback = new InvRollback(this);
         itemBan = new ItemBan(this);
+        teams = new Teams(this);
+        claims = new Claims(this);
+        daily = new Daily(this, economy);
+        shop = new Shop(this, economy);
+        sell = new Sell(this, economy);
+        rtp = new Rtp(this, teleports);
+        bounty = new Bounty(this, economy);
+        auction = new Auction(this, economy);
+        customMaces = new CustomMaces(this);
         getServer().getPluginManager().registerEvents(gui, this);
         getServer().getPluginManager().registerEvents(strength, this);
         getServer().getPluginManager().registerEvents(teleports, this);
+        getServer().getPluginManager().registerEvents(economy, this);
         getServer().getPluginManager().registerEvents(afk, this);
         getServer().getPluginManager().registerEvents(vanish, this);
         getServer().getPluginManager().registerEvents(anchorCap, this);
@@ -59,6 +79,10 @@ public final class AsmpCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(moderation, this);
         getServer().getPluginManager().registerEvents(deathBan, this);
         getServer().getPluginManager().registerEvents(itemBan, this);
+        getServer().getPluginManager().registerEvents(claims, this);
+        getServer().getPluginManager().registerEvents(shop, this);
+        getServer().getPluginManager().registerEvents(bounty, this);
+        getServer().getPluginManager().registerEvents(customMaces, this);
     }
 
     public boolean enabled(String module) {
@@ -81,6 +105,15 @@ public final class AsmpCore extends JavaPlugin {
             case "deathban" -> List.of("pardon");
             case "inv-rollback" -> List.of("invrollback");
             case "item-ban" -> List.of("itemban", "itemunban");
+            case "teams" -> List.of("team");
+            case "claims" -> List.of("claim", "unclaim");
+            case "daily" -> List.of("daily");
+            case "shop" -> List.of("shop");
+            case "sell" -> List.of("sell");
+            case "rtp" -> List.of("rtp");
+            case "bounty" -> List.of("bounty");
+            case "auction" -> List.of("auction");
+            case "custom-maces" -> List.of("mace");
             default -> List.of();
         };
     }
@@ -105,7 +138,7 @@ public final class AsmpCore extends JavaPlugin {
         return switch (command) {
             case "setspawn", "setwarp", "vanish", "invsee",
                  "mute", "unmute", "freeze", "jail", "unjail", "setjail",
-                 "pardon", "invrollback", "itemban", "itemunban" -> true;
+                 "pardon", "invrollback", "itemban", "itemunban", "mace" -> true;
             default -> false;
         };
     }
@@ -138,23 +171,39 @@ public final class AsmpCore extends JavaPlugin {
             case "invrollback" -> "Restore a player's old inventory";
             case "itemban" -> "Ban an item (no craft, use or pickup)";
             case "itemunban" -> "Allow a banned item again";
+            case "team" -> "Create or join a team";
+            case "claim" -> "Protect the chunk you're standing in";
+            case "unclaim" -> "Remove your claim here";
+            case "daily" -> "Claim your daily reward";
+            case "shop" -> "Open the item shop";
+            case "sell" -> "Sell the item in your hand";
+            case "rtp" -> "Teleport to a random location";
+            case "bounty" -> "Place or view bounties";
+            case "auction" -> "List, buy or browse player auctions";
+            case "mace" -> "Get a themed custom mace";
             default -> "";
         };
     }
 
     private void sendHelp(Player p) {
-        msg(p, "<bold>Commands you can use:</bold>");
-        boolean any = false;
+        List<String> commands = new ArrayList<>();
         for (String id : getConfig().getConfigurationSection("modules").getKeys(false)) {
             if (!enabled(id)) continue;
             for (String c : commandsOf(id)) {
                 if (!commandEnabled(id, c)) continue;
                 if (adminOnly(c) && !p.hasPermission("asmp.admin")) continue;
-                any = true;
-                p.sendMessage(text("<light_purple>/" + c + "</light_purple> <gray>- " + describe(c)));
+                commands.add(c);
             }
         }
-        if (!any) msg(p, "Nothing is available to you right now.");
+        if (commands.isEmpty()) {
+            msg(p, "Nothing is available to you right now.");
+            return;
+        }
+        commands.sort(String::compareTo);
+        msg(p, "<bold>Commands you can use (A-Z):</bold>");
+        for (String c : commands) {
+            p.sendMessage(text("<light_purple>/" + c + "</light_purple> <gray>- " + describe(c)));
+        }
     }
 
     @Override
@@ -188,6 +237,15 @@ public final class AsmpCore extends JavaPlugin {
             case "pardon" -> "deathban";
             case "invrollback" -> "inv-rollback";
             case "itemban", "itemunban" -> "item-ban";
+            case "team" -> "teams";
+            case "claim", "unclaim" -> "claims";
+            case "daily" -> "daily";
+            case "shop" -> "shop";
+            case "sell" -> "sell";
+            case "rtp" -> "rtp";
+            case "bounty" -> "bounty";
+            case "auction" -> "auction";
+            case "mace" -> "custom-maces";
             default -> "tpa";
         };
         if (!enabled(module)) {
@@ -210,6 +268,15 @@ public final class AsmpCore extends JavaPlugin {
             case "deathban" -> deathBan.command(p, name, args);
             case "inv-rollback" -> invRollback.command(p, name, args);
             case "item-ban" -> itemBan.command(p, name, args);
+            case "teams" -> teams.command(p, args);
+            case "claims" -> claims.command(p, name);
+            case "daily" -> daily.command(p, name);
+            case "shop" -> shop.command(p, name);
+            case "sell" -> sell.command(p, name);
+            case "rtp" -> rtp.command(p, name);
+            case "bounty" -> bounty.command(p, name, args);
+            case "auction" -> auction.command(p, name, args);
+            case "custom-maces" -> customMaces.command(p, name, args);
             default -> teleports.command(p, name, args);
         }
         return true;

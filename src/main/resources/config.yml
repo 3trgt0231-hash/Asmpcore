@@ -103,4 +103,58 @@ modules:
       itemban: true
       itemunban: true
     materials: []
+  teams:
+    enabled: true
+    commands:
+      team: true
+  claims:
+    enabled: true
+    commands:
+      claim: true
+      unclaim: true
+    max-claims-per-player: 10
+  daily:
+    enabled: true
+    commands:
+      daily: true
+    cooldown-hours: 24
+    amount: 100
+    items: []
+  shop:
+    enabled: true
+    commands:
+      shop: true
+    items:
+      - "DIAMOND:100"
+      - "IRON_INGOT:10"
+      - "GOLDEN_APPLE:50"
+  sell:
+    enabled: true
+    commands:
+      sell: true
+    prices:
+      - "COBBLESTONE:0.5"
+      - "WHEAT:2"
+      - "ROTTEN_FLESH:0.1"
+  rtp:
+    enabled: true
+    commands:
+      rtp: true
+    radius: 1000
+    delay-seconds: 3
+  bounty:
+    enabled: true
+    commands:
+      bounty: true
+  auction:
+    enabled: true
+    commands:
+      auction: true
+  custom-maces:
+    enabled: true
+    commands:
+      mace: true
 warp-points: {}
+teams: {}
+claims: {}
+pending-payouts: {}
