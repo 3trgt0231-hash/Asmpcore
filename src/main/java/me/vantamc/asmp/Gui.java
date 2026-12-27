@@ -59,6 +59,20 @@ public final class Gui implements Listener {
                 case "spawn" -> Material.BEACON;
                 case "homes" -> Material.PURPLE_BED;
                 case "tpa" -> Material.ENDER_PEARL;
+                case "economy" -> Material.EMERALD;
+                case "kits" -> Material.CHEST;
+                case "warps" -> Material.COMPASS;
+                case "afk" -> Material.CLOCK;
+                case "vanish" -> Material.POTION;
+                case "invsee" -> Material.ENDER_CHEST;
+                case "item-limits" -> Material.HOPPER;
+                case "anchor-cap" -> Material.RESPAWN_ANCHOR;
+                case "join-kit" -> Material.CHEST;
+                case "end-disabled" -> Material.BARRIER;
+                case "moderation" -> Material.IRON_BARS;
+                case "deathban" -> Material.WITHER_SKELETON_SKULL;
+                case "inv-rollback" -> Material.RECOVERY_COMPASS;
+                case "item-ban" -> Material.TRIPWIRE_HOOK;
                 default -> Material.AMETHYST_SHARD;
             };
             Material chosen = Material.matchMaterial(
@@ -157,26 +171,40 @@ public final class Gui implements Listener {
             if (slot == 51) {
                 Material held = p.getInventory().getItemInMainHand().getType();
                 if (held.isAir()) {
-                    plugin.msg(p, "Hold an item first.");
+                    plugin.msg(p, "Hold an item in your hand first, then tap this button.");
                     return;
                 }
                 plugin.getConfig().set(path + "icon", held.name());
+                plugin.msg(p, "Icon updated to <white>" + held.name());
             } else if (slot == 4) {
-                plugin.getConfig().set(path + "enabled", !plugin.enabled(menu.module));
+                boolean now = !plugin.enabled(menu.module);
+                plugin.getConfig().set(path + "enabled", now);
+                plugin.msg(p, menu.module + " is now <white>" + (now ? "ENABLED" : "DISABLED"));
             } else {
                 int index = slot / 9 - 1;
                 int column = slot % 9;
-                if (index < 0 || index >= menu.keys.size() || (column != 2 && column != 6)) return;
+                if (index < 0 || index >= menu.keys.size()) return;
+                if (column != 2 && column != 6) {
+                    plugin.msg(p, "Tap the red block (-1) or the green block (+1) next to the value.");
+                    return;
+                }
                 String key = path + menu.keys.get(index);
                 Object value = plugin.getConfig().get(key);
                 if (value instanceof Boolean b) {
                     if (column != 6) return;
                     plugin.getConfig().set(key, !b);
+                    plugin.msg(p, menu.keys.get(index) + " is now <white>" + !b);
                 } else {
-                    int changed = plugin.getConfig().getInt(key) + (column == 6 ? 1 : -1);
+                    int before = plugin.getConfig().getInt(key);
+                    int changed = before + (column == 6 ? 1 : -1);
                     if (!key.endsWith("min-strength")) changed = Math.max(0, changed);
                     else changed = Math.min(0, changed);
                     plugin.getConfig().set(key, changed);
+                    if (changed == before) {
+                        plugin.msg(p, menu.keys.get(index) + " is already at its limit (<white>" + changed + "</white>).");
+                    } else {
+                        plugin.msg(p, menu.keys.get(index) + " is now <white>" + changed);
+                    }
                 }
             }
             plugin.saveConfig();

@@ -1,5 +1,5 @@
 name: AsmpCore
-version: 0.2.0
+version: 0.5.0
 main: me.vantamc.asmp.AsmpCore
 api-version: '26.3'
 description: VantaMc SMP core
@@ -22,6 +22,42 @@ commands:
     usage: /tpa <player>
   tpaccept:
     usage: /tpaccept
+  balance:
+    usage: /balance
+  pay:
+    usage: /pay <player> <amount>
+  kit:
+    usage: /kit
+  warp:
+    usage: /warp <name>
+  setwarp:
+    usage: /setwarp <name>
+  afk:
+    usage: /afk
+  vanish:
+    usage: /vanish
+  invsee:
+    usage: /invsee <player>
+  mute:
+    usage: /mute <player> [minutes]
+  unmute:
+    usage: /unmute <player>
+  freeze:
+    usage: /freeze <player>
+  jail:
+    usage: /jail <player>
+  unjail:
+    usage: /unjail <player>
+  setjail:
+    usage: /setjail
+  pardon:
+    usage: /pardon <player>
+  invrollback:
+    usage: /invrollback <player> <snapshot number>
+  itemban:
+    usage: /itemban [item]
+  itemunban:
+    usage: /itemunban [item]
 permissions:
   asmp.admin:
     default: op

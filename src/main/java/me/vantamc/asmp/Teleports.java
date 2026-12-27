@@ -93,7 +93,7 @@ public final class Teleports implements Listener {
         }
     }
 
-    private void teleport(Player p, String module, Supplier<Location> target) {
+    void teleport(Player p, String module, Supplier<Location> target) {
         cancel(p);
         int delay = plugin.setting(module, "delay-seconds");
         if (delay > 0) plugin.msg(p, "Teleporting in " + delay + "s. Don't move!");

@@ -27,3 +27,80 @@ modules:
       tpaccept: true
     delay-seconds: 3
     expire-seconds: 60
+  economy:
+    enabled: true
+    commands:
+      balance: true
+      pay: true
+    starting-balance: 100
+  kits:
+    enabled: true
+    commands:
+      kit: true
+    cooldown-hours: 24
+    items:
+      - "IRON_SWORD:1"
+      - "BREAD:16"
+      - "LEATHER_CHESTPLATE:1"
+  warps:
+    enabled: true
+    commands:
+      warp: true
+      setwarp: true
+    delay-seconds: 3
+  afk:
+    enabled: true
+    commands:
+      afk: true
+    idle-seconds: 120
+  vanish:
+    enabled: true
+    commands:
+      vanish: true
+  invsee:
+    enabled: true
+    commands:
+      invsee: true
+  item-limits:
+    enabled: true
+    scan-seconds: 10
+    limits:
+      - "ELYTRA:1"
+      - "NETHERITE_INGOT:64"
+  anchor-cap:
+    enabled: true
+    allow-block-damage: false
+  join-kit:
+    enabled: true
+    items:
+      - "STONE_SWORD:1"
+      - "BREAD:8"
+  end-disabled:
+    enabled: false
+  moderation:
+    enabled: true
+    commands:
+      mute: true
+      unmute: true
+      freeze: true
+      jail: true
+      unjail: true
+      setjail: true
+  deathban:
+    enabled: false
+    ban-minutes: 0
+    commands:
+      pardon: true
+  inv-rollback:
+    enabled: true
+    snapshot-seconds: 300
+    keep: 6
+    commands:
+      invrollback: true
+  item-ban:
+    enabled: true
+    commands:
+      itemban: true
+      itemunban: true
+    materials: []
+warp-points: {}
